@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>صفحة شخصية</title>
+  <style>
+    /* ألوان */
+    :root{
+      --baby-blue: #dff6ff; /* خلفية بيبي بلو */
+      --frame-black: #000;
+      --text-black: #000;
+      --card-bg: rgba(255,255,255,0.85);
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: 'Arial', 'Cairo', sans-serif;
+      background:var(--baby-blue);
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+      color:var(--text-black);
+    }
+
+    /* الإطار الخارجي الأسود */
+    .frame{
+      width:100%;
+      max-width:1000px;
+      border:8px solid var(--frame-black);
+      border-radius:16px;
+      background: linear-gradient(rgba(255,255,255,0.55), rgba(255,255,255,0.5));
+      overflow:hidden;
+      padding:28px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.08);
+    }
+
+    /* تنسيق عام للمحتوى */
+    .layout{
+      display:flex;
+      flex-direction:column;
+      gap:26px;
+      align-items:center;
+      justify-content:center;
+    }
+
+    /* عند الشاشات الكبيرة نعرض عمودين */
+    @media(min-width:900px){
+      .layout{
+        display:grid;
+        grid-template-columns: 1fr 360px;
+        gap:28px;
+        align-items:center;
+      }
+      .left-column{display:flex; align-items:center; justify-content:center; min-height:280px;}
+      .right-column{display:flex; align-items:center; justify-content:center;}
+    }
+
+    /* الجزء الأول: العناوين */
+    .hero{
+      text-align:center;
+      padding:12px 18px;
+      width:100%;
+    }
+
+    .hero h1{
+      margin:0 0 10px 0;
+      font-size: clamp(22px, 3.6vw, 40px);
+      font-weight:800; /* خط تقيل */
+      color:var(--text-black);
+    }
+
+    .hero h2{
+      margin:0;
+      font-size: clamp(15px, 2.6vw, 20px);
+      font-weight:700;
+      color:var(--text-black);
+      text-align:right; /* العنوان الفرعي على الجانب الأيمن */
+    }
+
+    .hero .course{
+      display:inline-block;
+      margin-top:12px;
+      padding:8px 14px;
+      border-radius:8px;
+      background:var(--card-bg);
+      font-weight:800; /* مميز */
+      color:var(--text-black);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      transform: translateY(0);
+    }
+
+    .hero .under{
+      margin-top:10px;
+      font-size:16px;
+      font-weight:600;
+      color:var(--text-black);
+    }
+
+    /* الجزء الثاني: بطاقة المعلومات */
+    .card{
+      width:100%;
+      max-width:360px;
+      background:var(--card-bg);
+      border-radius:12px;
+      padding:18px 20px;
+      box-shadow:0 6px 22px rgba(0,0,0,0.06);
+      text-align:right;
+    }
+
+    .card .label{
+      font-size:13px;
+      opacity:0.8;
+      margin-bottom:6px;
+    }
+
+    .card .value{
+      font-size:18px;
+      font-weight:800; /* خط تقيل للاسم كما طلبت */
+      color:var(--text-black);
+      margin-bottom:12px;
+    }
+
+    .card a{
+      color:var(--text-black);
+      text-decoration:underline;
+      font-weight:600;
+      word-break:break-all;
+    }
+
+    /* تجاوب للموبايل */
+    @media(max-width:899px){
+      .hero h1{ font-size:28px; }
+      .hero h2{ font-size:16px; }
+      .card{ max-width:100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <div class="layout">
+
+      <!-- العمود الأيسر: العناوين (موجود في الوسط عند الشاشات الصغيرة أيضاً) -->
+      <div class="left-column">
+        <div class="hero">
+          <h1>جامعة عين شمس</h1>
+          <h2>كلية تربية قسم تكنولوجيا التعليم الرقمي</h2>
+          <div class="course">مقرر تصميم المواقع</div>
+          <div class="under">تحت لواء الدكتور محمد عنتر</div>
+        </div>
+      </div>
+
+      <!-- العمود الأيمن: معلومات الطالب -->
+      <div class="right-column">
+        <div class="card">
+          <div class="label">الاسم</div>
+          <div class="value">رباب علاء الدين عباس</div>
+
+          <div class="label">الإيميل الجامعي</div>
+          <div class="value"><a href="mailto:free_edu2324019@edu.asu.edu.eg">free_edu2324019@edu.asu.edu.eg</a></div>
+
+          <div class="label">العام الدراسي</div>
+          <div class="value">المستوى الثالث - الفصل الدراسي الثاني</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</body>
+</html>
